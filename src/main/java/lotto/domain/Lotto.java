@@ -7,13 +7,9 @@ import lotto.errror.ErrorMessage;
 public class Lotto {
     private final List<Integer> numbers; // 접근 제어자 변경 불가, numbers 제외 추가 불가
 
-    private Lotto(List<Integer> numbers) {
+    public Lotto(List<Integer> numbers) {
         validate(numbers);
         this.numbers = numbers;
-    }
-
-    public static Lotto of(List<Integer> numbers) {
-        return new Lotto(numbers);
     }
 
     private void validate(List<Integer> numbers) {
