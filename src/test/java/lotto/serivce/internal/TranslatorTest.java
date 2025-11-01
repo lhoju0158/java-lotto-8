@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
-import lotto.dto.request.UserNumbers;
+import lotto.dto.request.WinningAndBonus;
 import lotto.dto.response.PurchaseResult;
 import lotto.dto.response.PurchasedLotto;
 import lotto.vo.Lotto;
@@ -13,7 +13,7 @@ import lotto.dto.request.Amount;
 import lotto.errror.ErrorMessage;
 import lotto.service.internal.Translator;
 import lotto.vo.Lottos;
-import lotto.vo.UserLotto;
+import lotto.vo.WinningLotto;
 import org.junit.jupiter.api.Test;
 
 public class TranslatorTest {
@@ -58,23 +58,23 @@ public class TranslatorTest {
     @Test
     public void UserNumbers에서_UserLotto로_변환() {
         // given
-        UserNumbers userNumbers = new UserNumbers("1,2,3,4,5,6");
+        WinningAndBonus winningAndBonus = new WinningAndBonus("1,2,3,4,5,6", "7");
 
         // when
-        UserLotto userLotto = Translator.translateToUserLotto(userNumbers);
+        WinningLotto winningLotto = Translator.translateToWinningLotto(winningAndBonus);
 
         // then
-        assertThat(userLotto.getNumbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+        assertThat(winningLotto.getUserLotto().getNumbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
     }
 
     @Test
     public void 숫자와_쉼표를_제외한_당첨_번호_입력() {
         // given
-        UserNumbers userNumbers = new UserNumbers("1.2.3.4.5.6");
+        WinningAndBonus winningAndBonus = new WinningAndBonus("1.2.3.4.5.6", "7");
         String divider = ",";
 
         // when
-        assertThatThrownBy(() -> Translator.translateToUserLotto(userNumbers))
+        assertThatThrownBy(() -> Translator.translateToWinningLotto(winningAndBonus))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(ErrorMessage.INVALID_USER_NUMBERS.getMessage(divider));
     }
@@ -82,14 +82,23 @@ public class TranslatorTest {
     @Test
     public void 띄어쓰기를_포함한_당첨_번호_입력() {
         // given
-        UserNumbers userNumbers = new UserNumbers("1, 2, 3, 4, 5, 6");
+        WinningAndBonus winningAndBonus = new WinningAndBonus("1, 2, 3, 4, 5, 6", "7");
 
         // when
-        UserLotto userLotto = Translator.translateToUserLotto(userNumbers);
+        WinningLotto winningLotto = Translator.translateToWinningLotto(winningAndBonus);
 
         // then
-        assertThat(userLotto.getNumbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+        assertThat(winningLotto.getUserLotto().getNumbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
     }
-    
 
+    @Test
+    public void 문자열을_포함한_보너스_입력() {
+        // given
+        WinningAndBonus winningAndBonus = new WinningAndBonus("1,2,3,4,5,6", "일곱");
+
+        // when, then
+        assertThatThrownBy(() -> Translator.translateToWinningLotto(winningAndBonus))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.INVALID_BONUS_NUMBER.getMessage());
+    }
 }

@@ -2,14 +2,16 @@ package lotto.service.internal;
 
 import java.util.List;
 import java.util.stream.Collectors;
-import lotto.dto.request.UserNumbers;
+import lotto.dto.request.WinningAndBonus;
 import lotto.dto.response.PurchaseResult;
 import lotto.dto.response.PurchasedLotto;
+import lotto.vo.BonusNumber;
 import lotto.vo.LottoCount;
 import lotto.dto.request.Amount;
 import lotto.errror.ErrorMessage;
 import lotto.vo.Lottos;
 import lotto.vo.UserLotto;
+import lotto.vo.WinningLotto;
 
 public final class Translator {
 
@@ -35,10 +37,12 @@ public final class Translator {
         return new PurchaseResult(lottoCount.getCount(), purchasedLottos);
     }
 
-    public static UserLotto translateToUserLotto(UserNumbers userNumbers) {
-        List<String> numbersString = List.of(userNumbers.numbers().split(DIVIDER));
+    public static WinningLotto translateToWinningLotto(WinningAndBonus winningAndBonus) {
+        List<String> numbersString = List.of(winningAndBonus.numbers().split(DIVIDER));
+        UserLotto userLotto;
+        BonusNumber bonusNumber;
         try {
-            return new UserLotto(
+            userLotto = new UserLotto(
                     numbersString.stream()
                             .map(String::trim)
                             .map(Integer::parseInt)
@@ -46,5 +50,11 @@ public final class Translator {
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_USER_NUMBERS.getMessage(DIVIDER));
         }
+        try {
+            bonusNumber = new BonusNumber(Integer.parseInt(winningAndBonus.bonus()));
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_BONUS_NUMBER.getMessage());
+        }
+        return new WinningLotto(userLotto, bonusNumber);
     }
 }
