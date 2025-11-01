@@ -8,7 +8,10 @@ import lotto.dto.request.Amount;
 import lotto.errror.ErrorMessage;
 import lotto.vo.Lottos;
 
-public class Translator {
+public final class Translator {
+
+    private Translator() {
+    }
 
     public static LottoCount translateToLottoCount(Amount amount) {
         int number;
