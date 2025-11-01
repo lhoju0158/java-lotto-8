@@ -1,4 +1,6 @@
 package lotto.dto.response;
 
-public class PurchaseResult {
+import java.util.List;
+
+public record PurchaseResult(int count, List<PurchasedLotto> purchasedLottos) {
 }
