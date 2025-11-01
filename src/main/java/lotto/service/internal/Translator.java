@@ -1,11 +1,16 @@
 package lotto.service.internal;
 
+import java.util.List;
+import lotto.dto.response.PurchaseResult;
+import lotto.dto.response.PurchasedLotto;
 import lotto.vo.LottoCount;
 import lotto.dto.request.Amount;
 import lotto.errror.ErrorMessage;
+import lotto.vo.Lottos;
 
 public class Translator {
-    public LottoCount traslateAmountToLottoCount(Amount amount) {
+
+    public static LottoCount translateToLottoCount(Amount amount) {
         int number;
         try {
             number = Integer.parseInt(amount.amount());
@@ -13,5 +18,12 @@ public class Translator {
             throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT_NOT_INT.getMessage());
         }
         return new LottoCount(number);
+    }
+
+    public static PurchaseResult translateToPurchasedLottos(LottoCount lottoCount, Lottos lottos) {
+        List<PurchasedLotto> purchasedLottos = lottos.getLottos().stream()
+                .map(lotto -> new PurchasedLotto(lotto.getNumbers()))
+                .toList();
+        return new PurchaseResult(lottoCount.getCount(), purchasedLottos);
     }
 }
