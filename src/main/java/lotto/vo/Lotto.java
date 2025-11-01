@@ -1,4 +1,4 @@
-package lotto.domain;
+package lotto.vo;
 
 import java.util.List;
 import java.util.stream.Collectors;

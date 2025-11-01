@@ -1,6 +1,6 @@
 package lotto.service.internal;
 
-import lotto.domain.LottoCount;
+import lotto.vo.LottoCount;
 import lotto.dto.request.Amount;
 import lotto.errror.ErrorMessage;
 

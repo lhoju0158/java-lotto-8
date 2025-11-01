@@ -3,7 +3,7 @@ package lotto.serivce.internal;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import lotto.domain.LottoCount;
+import lotto.vo.LottoCount;
 import lotto.dto.request.Amount;
 import lotto.errror.ErrorMessage;
 import lotto.service.internal.Translator;
