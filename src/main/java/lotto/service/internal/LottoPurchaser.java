@@ -1,4 +1,8 @@
 package lotto.service.internal;
 
-public interface RandomNumberGenerator {
+import lotto.vo.LottoCount;
+import lotto.vo.Lottos;
+
+public interface LottoPurchaser {
+    Lottos purchase(LottoCount lottoCount);
 }
