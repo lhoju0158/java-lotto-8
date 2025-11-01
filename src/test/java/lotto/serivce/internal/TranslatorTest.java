@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 public class TranslatorTest {
     private Translator translator = new Translator();
     private static final int UNIT = 1000;
+    private static final int MAX_COUNT = 2000000;
 
     @Test
     public void Amount에서_LottoCount로_변환() {
@@ -56,6 +57,17 @@ public class TranslatorTest {
         assertThatThrownBy(() -> translator.traslateAmountToLottoCount(amount))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(ErrorMessage.INVALID_AMOUNT_NOT_ENOUGH.getMessage(Integer.toString(UNIT)));
+    }
+
+    @Test
+    public void 최대_개수를_초과하는_입력() {
+        // given
+        Amount amount = new Amount("2000001000");
+
+        // when, then
+        assertThatThrownBy(() -> translator.traslateAmountToLottoCount(amount))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.INVALID_AMOUNT_OVER_RANGE.getMessage(Integer.toString(MAX_COUNT)));
     }
 
 }

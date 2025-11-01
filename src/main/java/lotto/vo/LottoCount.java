@@ -4,22 +4,29 @@ import lotto.errror.ErrorMessage;
 
 public class LottoCount {
     private static final int UNIT = 1000;
+    private static final int MAX_COUNT = 2000000;
     private int count;
 
-    public LottoCount(int count) {
-        validate(count);
-        this.count = divide(count);
+    public LottoCount(int amount) {
+        validate(amount);
+        this.count = divide(amount);
     }
 
-    private void validate(int count) {
-        if (count < UNIT) {
+    private void validate(int amount) {
+        if (amount < UNIT) {
             throw new IllegalArgumentException(
                     ErrorMessage.INVALID_AMOUNT_NOT_ENOUGH.getMessage(Integer.toString(UNIT)));
         }
-        if (count % UNIT != 0) {
+        if (amount > MAX_COUNT * UNIT) {
+            throw new IllegalArgumentException(
+                    ErrorMessage.INVALID_AMOUNT_OVER_RANGE.getMessage(Integer.toString(MAX_COUNT)));
+
+        }
+        if (amount % UNIT != 0) {
             throw new IllegalArgumentException(
                     ErrorMessage.INVALID_AMOUNT_UNIT.getMessage(Integer.toString(UNIT)));
         }
+
     }
 
     private int divide(int count) {
