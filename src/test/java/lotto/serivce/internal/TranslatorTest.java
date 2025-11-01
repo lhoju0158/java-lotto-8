@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.List;
+import lotto.dto.request.UserNumbers;
 import lotto.dto.response.PurchaseResult;
 import lotto.dto.response.PurchasedLotto;
 import lotto.vo.Lotto;
@@ -12,6 +13,7 @@ import lotto.dto.request.Amount;
 import lotto.errror.ErrorMessage;
 import lotto.service.internal.Translator;
 import lotto.vo.Lottos;
+import lotto.vo.UserLotto;
 import org.junit.jupiter.api.Test;
 
 public class TranslatorTest {
@@ -53,5 +55,41 @@ public class TranslatorTest {
         assertThat(purchaseResult.purchasedLottos()).contains(new PurchasedLotto(List.of(1, 2, 3, 4, 5, 6)));
     }
 
+    @Test
+    public void UserNumbers에서_UserLotto로_변환() {
+        // given
+        UserNumbers userNumbers = new UserNumbers("1,2,3,4,5,6");
+
+        // when
+        UserLotto userLotto = Translator.translateToUserLotto(userNumbers);
+
+        // then
+        assertThat(userLotto.getNumbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+    }
+
+    @Test
+    public void 숫자와_쉼표를_제외한_당첨_번호_입력() {
+        // given
+        UserNumbers userNumbers = new UserNumbers("1.2.3.4.5.6");
+        String divider = ",";
+
+        // when
+        assertThatThrownBy(() -> Translator.translateToUserLotto(userNumbers))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessageContaining(ErrorMessage.INVALID_USER_NUMBERS.getMessage(divider));
+    }
+
+    @Test
+    public void 띄어쓰기를_포함한_당첨_번호_입력() {
+        // given
+        UserNumbers userNumbers = new UserNumbers("1, 2, 3, 4, 5, 6");
+
+        // when
+        UserLotto userLotto = Translator.translateToUserLotto(userNumbers);
+
+        // then
+        assertThat(userLotto.getNumbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
+    }
+    
 
 }
