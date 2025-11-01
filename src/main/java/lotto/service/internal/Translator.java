@@ -8,7 +8,7 @@ import lotto.dto.response.PurchasedLotto;
 import lotto.vo.BonusNumber;
 import lotto.vo.LottoCount;
 import lotto.dto.request.Amount;
-import lotto.errror.ErrorMessage;
+import lotto.error.ErrorMessage;
 import lotto.vo.Lottos;
 import lotto.vo.UserLotto;
 import lotto.vo.WinningLotto;

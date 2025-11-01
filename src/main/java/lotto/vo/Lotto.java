@@ -2,7 +2,7 @@ package lotto.vo;
 
 import java.util.List;
 import java.util.stream.Collectors;
-import lotto.errror.ErrorMessage;
+import lotto.error.ErrorMessage;
 
 public class Lotto {
     private final List<Integer> numbers; // 접근 제어자 변경 불가, numbers 제외 추가 불가

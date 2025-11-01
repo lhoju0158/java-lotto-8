@@ -1,6 +1,6 @@
 package lotto.vo;
 
-import lotto.errror.ErrorMessage;
+import lotto.error.ErrorMessage;
 
 public class BonusNumber {
     private static final int LOTTO_MIN = 1;
@@ -16,6 +16,10 @@ public class BonusNumber {
         if (number < LOTTO_MIN || number > LOTTO_MAX) {
             throw new IllegalArgumentException(ErrorMessage.OUT_OF_LOTTO_RANGE.getMessage());
         }
+    }
+
+    public int getNumber() {
+        return number;
     }
 
 }

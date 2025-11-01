@@ -1,7 +1,7 @@
 package lotto.vo;
 
 import java.util.List;
-import lotto.errror.ErrorMessage;
+import lotto.error.ErrorMessage;
 
 public class UserLotto extends Lotto {
     private static final int LOTTO_MIN = 1;

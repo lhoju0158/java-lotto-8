@@ -1,4 +1,4 @@
-package lotto.errror;
+package lotto.error;
 
 public enum ErrorMessage {
     DUPLICATE_LOTTO_NUM("로또 번호는 중복될 수 없습니다."),
@@ -7,7 +7,10 @@ public enum ErrorMessage {
     INVALID_AMOUNT_UNIT("구입 금액은 %s로 나누어 떨어져야 합니다."),
     INVALID_AMOUNT_NOT_INT("구입 금액은 숫자입니다. "),
     INVALID_AMOUNT_NOT_ENOUGH("구입 금액은 최소 %s를 넘겨야 합니다."),
-    INVALID_AMOUNT_OVER_RANGE("%s개 초과의 로또를 구매할 수 없습니다.");
+    INVALID_AMOUNT_OVER_RANGE("%s개 초과의 로또를 구매할 수 없습니다."),
+    INVALID_USER_NUMBERS("당첨 번호와 %s외의 다른 입력은 할 수 없습니다."),
+    INVALID_BONUS_NUMBER("보너스 번호는 1개의 정수를 입력해야합니다."),
+    INVALID_WINNING_LOTTO("%s는 이미 당첨 번호에 포함되어있습니다.");
 
     private static final String PREFIX = "[ERROR] ";
     private static final String SUFFIX = "\n 다시 입력해주세요.";

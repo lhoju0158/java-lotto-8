@@ -1,6 +1,6 @@
 package lotto.vo;
 
-import lotto.errror.ErrorMessage;
+import lotto.error.ErrorMessage;
 
 public class LottoCount {
     private static final int UNIT = 1000;

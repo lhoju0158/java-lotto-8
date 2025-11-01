@@ -10,7 +10,7 @@ import lotto.dto.response.PurchasedLotto;
 import lotto.vo.Lotto;
 import lotto.vo.LottoCount;
 import lotto.dto.request.Amount;
-import lotto.errror.ErrorMessage;
+import lotto.error.ErrorMessage;
 import lotto.service.internal.Translator;
 import lotto.vo.Lottos;
 import lotto.vo.WinningLotto;
