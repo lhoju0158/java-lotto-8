@@ -9,7 +9,7 @@ import lotto.vo.BonusNumber;
 import lotto.vo.LottoCount;
 import lotto.dto.request.Amount;
 import lotto.error.ErrorMessage;
-import lotto.vo.Lottos;
+import lotto.entity.Lottos;
 import lotto.vo.UserLotto;
 import lotto.vo.WinningLotto;
 

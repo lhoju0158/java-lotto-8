@@ -1,4 +1,4 @@
-package lotto.vo;
+package lotto.entity;
 
 import java.util.List;
 import java.util.stream.Collectors;

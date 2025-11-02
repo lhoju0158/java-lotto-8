@@ -1,9 +1,13 @@
-package lotto.vo;
+package lotto.entity;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import java.util.Map;
+import lotto.vo.BonusNumber;
+import lotto.vo.Rank;
+import lotto.vo.UserLotto;
+import lotto.vo.WinningLotto;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
