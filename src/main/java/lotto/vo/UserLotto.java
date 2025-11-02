@@ -1,6 +1,7 @@
-package lotto.vo;
+package lotto.domain;
 
 import java.util.List;
+import lotto.entity.Lotto;
 import lotto.error.ErrorMessage;
 
 public class UserLotto extends Lotto {

@@ -1,4 +1,10 @@
 package lotto.repository;
 
-public class LottoRepository {
+import lotto.entity.Lottos;
+
+public interface LottosRepository {
+    void saveLottos(Lottos lottos);
+
+    Lottos findLottos();
+
 }

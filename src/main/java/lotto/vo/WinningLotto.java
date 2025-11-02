@@ -24,4 +24,8 @@ public class WinningLotto {
         return userLotto;
     }
 
+    public BonusNumber getBonusNumber() {
+        return bonusNumber;
+    }
+
 }

@@ -1,16 +1,39 @@
 package lotto.vo;
 
+import java.util.EnumMap;
 import java.util.List;
-import java.util.stream.Collectors;
+import java.util.Map;
 
 public class Lottos {
-    private List<Lotto> lottos;
+    private final List<Lotto> lottos;
 
     public Lottos(List<Lotto> lottos) {
-        this.lottos = lottos;
+        this.lottos = List.copyOf(lottos);
     }
 
     public List<Lotto> getLottos() {
-        return lottos.stream().collect(Collectors.toUnmodifiableList());
+        return lottos;
+    }
+
+    public Map<Rank, Integer> calculateStatistics(WinningLotto winningLotto) {
+        Map<Rank, Integer> result = new EnumMap<>(Rank.class);
+        for (Rank rank : Rank.values()) {
+            result.put(rank, 0);
+        }
+        for (Lotto lotto : this.lottos) {
+            Rank rank = getRank(lotto, winningLotto);
+            result.put(rank, result.get(rank) + 1);
+        }
+        return result;
+    }
+
+    private Rank getRank(Lotto lotto, WinningLotto winningLotto) {
+        List<Integer> winningLottoNumbers = winningLotto.getUserLotto().getNumbers();
+        int count = (int) lotto.getNumbers().stream()
+                .filter(winningLottoNumbers::contains)
+                .count();
+        boolean bonusMatch = lotto.getNumbers().contains(winningLotto.getBonusNumber().getNumber());
+
+        return Rank.getRank(count, bonusMatch);
     }
 }
