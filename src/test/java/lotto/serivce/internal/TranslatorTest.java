@@ -3,16 +3,20 @@ package lotto.serivce.internal;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import lotto.dto.request.WinningAndBonus;
 import lotto.dto.response.PurchaseResult;
 import lotto.dto.response.PurchasedLotto;
-import lotto.vo.Lotto;
+import lotto.dto.response.StatisticResult;
+import lotto.entity.Lotto;
 import lotto.vo.LottoCount;
 import lotto.dto.request.Amount;
 import lotto.error.ErrorMessage;
 import lotto.service.internal.Translator;
-import lotto.vo.Lottos;
+import lotto.entity.Lottos;
+import lotto.vo.Rank;
 import lotto.vo.WinningLotto;
 import org.junit.jupiter.api.Test;
 
@@ -100,5 +104,29 @@ public class TranslatorTest {
         assertThatThrownBy(() -> Translator.translateToWinningLotto(winningAndBonus))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(ErrorMessage.INVALID_BONUS_NUMBER.getMessage());
+    }
+
+    @Test
+    public void 결과_출력_dto로_변환() {
+        // given
+        Map<Rank, Integer> results = new EnumMap<>(Rank.class);
+        Rank rank = Rank.FIFTH;
+        for (Rank r : Rank.values()) {
+            results.put(r, 0);
+        }
+        results.put(rank, results.get(rank) + 1);
+        float earningRate = 60.0f;
+
+        // when
+        List<StatisticResult> statisticResults = Translator.translateToStatisticsResult(results, earningRate)
+                .statisticResults();
+        float earningRateResult = Translator.translateToStatisticsResult(results, earningRate).earningRate();
+
+        // then
+        assertThat(statisticResults.getFirst().lottoCount()).isEqualTo(1);
+        assertThat(statisticResults.getFirst().bonusMatch()).isEqualTo(rank.isBonusMatch());
+        assertThat(statisticResults.getFirst().prizeMoney()).isEqualTo(rank.getPrize());
+        assertThat(statisticResults.getFirst().matchCount()).isEqualTo(rank.getMatchCount());
+        assertThat(earningRateResult).isEqualTo(earningRate);
     }
 }

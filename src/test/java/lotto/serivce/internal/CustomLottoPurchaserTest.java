@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import lotto.service.internal.CustomLottoPurchaser;
 import lotto.vo.LottoCount;
-import lotto.vo.Lottos;
+import lotto.entity.Lottos;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 

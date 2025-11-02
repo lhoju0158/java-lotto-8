@@ -3,8 +3,14 @@ package lotto.repository;
 import lotto.entity.Lottos;
 import lotto.error.ErrorMessage;
 
-public class CustomLottosRepository implements LottosRepository {
+public class CustomLottoRepository implements LottoRepository {
     private Lottos lottos;
+    private int amount;
+
+    @Override
+    public void saveAmount(int amount) {
+        this.amount = amount;
+    }
 
     @Override
     public void saveLottos(Lottos lottos) {
@@ -17,6 +23,11 @@ public class CustomLottosRepository implements LottosRepository {
             throw new RuntimeException(ErrorMessage.NOT_FOUND_LOTTOS.getMessage());
         }
         return lottos;
+    }
+
+    @Override
+    public int getAmount() {
+        return amount;
     }
 
 }

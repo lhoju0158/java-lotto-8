@@ -36,6 +36,6 @@ public class Lottos {
                 .count();
         boolean bonusMatch = lotto.getNumbers().contains(winningLotto.getBonusNumber().getNumber());
 
-        return Rank.getRank(count, bonusMatch);
+        return Rank.of(count, bonusMatch);
     }
 }

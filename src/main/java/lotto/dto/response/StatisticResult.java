@@ -1,4 +1,5 @@
 package lotto.dto.response;
 
-public record SingleStatisticResult(int matchCount, boolean bonusMatch, int lottoCount) {
+public record StatisticResult
+        (int matchCount, boolean bonusMatch, int prizeMoney, int lottoCount) {
 }

@@ -38,7 +38,7 @@ public class LottosTest {
         // when
         Map<Rank, Integer> statistics = lottos.calculateStatistics(winningLotto);
 
-        // when
+        // then
         assertThat(statistics)
                 .containsEntry(Rank.FIRST, 1)
                 .containsEntry(Rank.SECOND, 1)
