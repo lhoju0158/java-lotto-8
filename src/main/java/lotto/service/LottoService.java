@@ -1,33 +1,40 @@
 package lotto.service;
 
-import lotto.dto.Amount;
-import lotto.dto.PurchaseResult;
-import lotto.dto.WinningAndBonus;
+import lotto.dto.request.Amount;
+import lotto.dto.response.PurchaseResult;
+import lotto.dto.request.WinningAndBonus;
+import lotto.repository.CustomLottoRepository;
+import lotto.repository.LottoRepository;
 import lotto.service.internal.LottoPurchaser;
 import lotto.service.internal.Translator;
 import lotto.vo.LottoCount;
-import lotto.vo.Lottos;
+import lotto.entity.Lottos;
 import lotto.vo.WinningLotto;
 
-public class PurchaseLottoService {
+public class LottoService {
     private final LottoPurchaser lottoPurchaser;
+    private final LottoRepository lottoRepository;
 
-    private PurchaseLottoService(LottoPurchaser lottoPurchaser) {
+    private LottoService(LottoPurchaser lottoPurchaser) {
         this.lottoPurchaser = lottoPurchaser;
+        lottoRepository = new CustomLottoRepository();
     }
 
-    public static PurchaseLottoService of(LottoPurchaser lottoPurchaser) {
-        return new PurchaseLottoService(lottoPurchaser);
+    public static LottoService of(LottoPurchaser lottoPurchaser) {
+        return new LottoService(lottoPurchaser);
     }
 
     public PurchaseResult purchase(Amount amount) {
         LottoCount lottoCount = Translator.translateToLottoCount(amount);
         Lottos lottos = lottoPurchaser.purchase(lottoCount);
+        lottoRepository.saveLottos(lottos);
+        lottoRepository.saveAmount(Integer.parseInt(amount.amount()));
         return Translator.translateToPurchasedLottos(lottoCount, lottos);
     }
 
     public void calculate(WinningAndBonus winningAndBonus, PurchaseResult purchaseResult) {
         WinningLotto winningLotto = Translator.translateToWinningLotto(winningAndBonus);
+        lottoRepository.findLottos().calculateStatistics(winningLotto);
 
     }
 }
