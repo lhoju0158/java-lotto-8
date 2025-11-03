@@ -30,12 +30,12 @@ public class Lottos {
     }
 
     private Rank getRank(Lotto lotto, WinningLotto winningLotto) {
-        List<Integer> winningLottoNumbers = winningLotto.getNumbers();
+        List<Integer> winningLottoNumbers = winningLotto.getWinningNumber().getNumbers();
         int count = (int) lotto.getNumbers().stream()
                 .filter(winningLottoNumbers::contains)
                 .count();
-        boolean bonusMatch = lotto.getNumbers().contains(winningLotto.getBonusNumber().getNumber());
 
+        boolean bonusMatch = lotto.getNumbers().contains(winningLotto.getBonusNumber().getNumber());
         return Rank.of(count, bonusMatch);
     }
 }

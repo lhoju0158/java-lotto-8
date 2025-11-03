@@ -2,13 +2,15 @@ package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
 import lotto.vo.Amount;
+import lotto.vo.BonusNumber;
 import lotto.vo.WinningLotto;
+import lotto.vo.WinningNumber;
 
 public final class InputView {
     private static final String AMOUNT_PROMPT = "구입금액을 입력해 주세요.";
     private static final String WINNING_PROMPT = "당첨 번호를 입력해 주세요.";
     private static final String BONUS_NUMBER_PROMPT = "\n보너스 번호를 입력해 주세요.";
-    private static final String RETRY_PROMPT = "\n다시 입력해주세요.\n";
+    private static final String RETRY_PROMPT = "다시 입력해주세요.\n";
 
     private InputView() {
     }
@@ -26,13 +28,23 @@ public final class InputView {
     }
 
     public static WinningLotto readWinningLotto() {
+        WinningNumber winningNumber;
+        BonusNumber bonusNumber;
         while (true) {
             try {
                 System.out.println(WINNING_PROMPT);
-                String userNumbers = Console.readLine();
+                winningNumber = WinningNumber.of(Console.readLine());
+                break;
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+                System.out.println(RETRY_PROMPT);
+            }
+        }
+        while (true) {
+            try {
                 System.out.println(BONUS_NUMBER_PROMPT);
-                String bonus = Console.readLine();
-                return WinningLotto.of(userNumbers, bonus);
+                bonusNumber = BonusNumber.of(Console.readLine());
+                return new WinningLotto(winningNumber, bonusNumber);
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
                 System.out.println(RETRY_PROMPT);
