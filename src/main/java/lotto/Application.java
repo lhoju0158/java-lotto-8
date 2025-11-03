@@ -9,8 +9,8 @@ import lotto.service.internal.CustomLottoPurchaser;
 public class Application {
     public static void main(String[] args) {
         try {
-            LottoController lottoController
-                    = LottoController.of(LottoService.of(new CustomLottoPurchaser(), new CustomLottoRepository()));
+            LottoController lottoController = LottoController.of(
+                    LottoService.of(new CustomLottoPurchaser(), new CustomLottoRepository()));
             lottoController.run();
         } finally {
             Console.close();

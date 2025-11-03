@@ -11,17 +11,25 @@ public class Amount {
         this.amount = amount;
     }
 
-    public static Amount of(String amount) {
-        return new Amount(validate(amount));
+    public static Amount of(String amountInput) {
+        return new Amount(validate(amountInput));
     }
 
-    private static int validate(String amount) {
-        int number;
+    private static int validate(String amountInput) {
+        int number = parseAmount(amountInput);
+        validateAmountRules(number);
+        return number;
+    }
+
+    private static int parseAmount(String amountInput) {
         try {
-            number = Integer.parseInt(amount);
+            return Integer.parseInt(amountInput);
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT_NOT_INT.getMessage());
         }
+    }
+
+    private static void validateAmountRules(int number) {
         if (number < UNIT) {
             throw new IllegalArgumentException(
                     ErrorMessage.INVALID_AMOUNT_NOT_ENOUGH.getMessage(Integer.toString(UNIT)));
@@ -35,7 +43,6 @@ public class Amount {
             throw new IllegalArgumentException(
                     ErrorMessage.INVALID_AMOUNT_UNIT.getMessage(Integer.toString(UNIT)));
         }
-        return number;
     }
 
     public int getCount() {

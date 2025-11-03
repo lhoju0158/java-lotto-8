@@ -16,20 +16,22 @@ public class BonusNumber {
     }
 
     private static int validate(String input) {
-        int result;
-        try {
-            result = Integer.parseInt(input);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(ErrorMessage.INVALID_BONUS_NUMBER.getMessage());
-        }
+        int result = parseBonusNumber(input.trim());
         if (result < LOTTO_MIN || result > LOTTO_MAX) {
             throw new IllegalArgumentException(ErrorMessage.OUT_OF_LOTTO_RANGE.getMessage());
         }
         return result;
     }
 
+    private static int parseBonusNumber(String bonusNumberInput) {
+        try {
+            return Integer.parseInt(bonusNumberInput);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_BONUS_NUMBER.getMessage());
+        }
+    }
+
     public int getNumber() {
         return number;
     }
-
 }

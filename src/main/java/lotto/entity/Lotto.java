@@ -1,7 +1,6 @@
 package lotto.entity;
 
 import java.util.List;
-import java.util.stream.Collectors;
 import lotto.error.ErrorMessage;
 
 public class Lotto {

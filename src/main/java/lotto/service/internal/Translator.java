@@ -3,7 +3,6 @@ package lotto.service.internal;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lotto.dto.response.PurchaseResult;
 import lotto.dto.response.PurchasedLotto;
@@ -35,7 +34,7 @@ public final class Translator {
                         rank.getPrize(),
                         results.get(rank)
                 ))
-                .collect(Collectors.toList());
+                .toList();
 
         return new StatisticsResults(singleResults, earningRate);
     }

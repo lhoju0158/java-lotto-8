@@ -33,9 +33,11 @@ public class LottoService {
 
     public StatisticsResults produceStatistics(WinningLotto winningLotto) {
         Map<Rank, Integer> statisticsResult = lottoRepository.findLottos().calculateStatistics(winningLotto);
-        Statistics statistics = new Statistics(statisticsResult);
         Amount amount = lottoRepository.getAmount();
+
+        Statistics statistics = new Statistics(statisticsResult);
         float earningRate = statistics.calculateEarningRate(amount);
+
         return Translator.translateToStatisticsResult(statisticsResult, earningRate);
     }
 

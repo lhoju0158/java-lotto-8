@@ -43,9 +43,7 @@ public final class OutputView {
     }
 
     private static void printSinglePurchaseResult(PurchasedLotto lotto) {
-        String formattedNumbers = lotto.numbers().stream()
-                .sorted()
-                .map(String::valueOf)
+        String formattedNumbers = lotto.numbers().stream().sorted().map(String::valueOf)
                 .collect(Collectors.joining(DIVIDER));
         System.out.print(PREFIX + formattedNumbers + SUFFIX);
     }

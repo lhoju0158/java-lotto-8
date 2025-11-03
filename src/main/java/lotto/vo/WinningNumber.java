@@ -14,25 +14,32 @@ public class WinningNumber extends Lotto {
     }
 
     public static WinningNumber of(String numbersInput) {
-        List<Integer> numbers = validate(numbersInput);
-        return new WinningNumber(numbers);
+        return new WinningNumber(validate(numbersInput));
     }
 
     private static List<Integer> validate(String numbersInput) {
+        List<Integer> resultNumbers = parseNumbers(numbersInput);
+        validateRange(resultNumbers);
+        return resultNumbers;
+    }
+
+
+    private static List<Integer> parseNumbers(String numbersInput) {
         List<String> inputNumbers = List.of(numbersInput.split(DIVIDER));
-        List<Integer> resultNumbers;
         try {
-            resultNumbers = inputNumbers.stream()
+            return inputNumbers.stream()
                     .map(String::trim)
                     .map(Integer::parseInt)
                     .toList();
         } catch (NumberFormatException e) {
             throw new IllegalArgumentException(ErrorMessage.INVALID_USER_NUMBERS.getMessage(DIVIDER));
         }
-        if (resultNumbers.stream()
+    }
+    
+    private static void validateRange(List<Integer> numbers) {
+        if (numbers.stream()
                 .anyMatch(number -> number < LOTTO_MIN || number > LOTTO_MAX)) {
             throw new IllegalArgumentException(ErrorMessage.OUT_OF_LOTTO_RANGE.getMessage());
         }
-        return resultNumbers;
     }
 }

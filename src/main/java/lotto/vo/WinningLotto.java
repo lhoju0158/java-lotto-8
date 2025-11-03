@@ -1,7 +1,6 @@
 package lotto.vo;
 
-import java.util.List;
-import lotto.entity.Lotto;
+
 import lotto.error.ErrorMessage;
 
 public class WinningLotto {
@@ -17,8 +16,7 @@ public class WinningLotto {
     private void validate(WinningNumber winningNumber, BonusNumber bonusNumber) {
         if (winningNumber.getNumbers().contains(bonusNumber.getNumber())) {
             throw new IllegalArgumentException(
-                    ErrorMessage.INVALID_WINNING_LOTTO
-                            .getMessage(Integer.toString(bonusNumber.getNumber())));
+                    ErrorMessage.INVALID_WINNING_LOTTO.getMessage(Integer.toString(bonusNumber.getNumber())));
         }
     }
 
