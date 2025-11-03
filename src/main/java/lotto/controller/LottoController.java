@@ -20,7 +20,7 @@ public class LottoController {
     public void run() {
         PurchaseResult purchaseResult = lottoService.purchase(InputView.readAmount());
         OutputView.printPurchaseResult(purchaseResult);
-        StatisticsResults statisticsResults = lottoService.calculate(InputView.readWinningLotto());
+        StatisticsResults statisticsResults = lottoService.produceStatistics(InputView.readWinningLotto());
         OutputView.printStatisticsResult(statisticsResults);
     }
 }

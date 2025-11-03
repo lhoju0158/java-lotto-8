@@ -41,4 +41,8 @@ public class Amount {
     public int getCount() {
         return amount / UNIT;
     }
+
+    public int getAmount() {
+        return amount;
+    }
 }

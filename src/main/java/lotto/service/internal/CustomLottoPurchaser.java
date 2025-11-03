@@ -7,7 +7,7 @@ import lotto.entity.Lotto;
 import lotto.vo.Amount;
 import lotto.entity.Lottos;
 
-public class CustomLottoPurchaser implements LottoPurchaser {
+public final class CustomLottoPurchaser implements LottoPurchaser {
     private static final int START = 1;
     private static final int END = 45;
     private static final int SIZE = 6;

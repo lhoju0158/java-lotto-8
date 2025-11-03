@@ -18,7 +18,8 @@ public enum ErrorMessage {
     INVALID_WINNING_LOTTO("%s는 이미 당첨 번호에 포함되어있습니다."),
 
     // 시스템 적 오류
-    NOT_FOUND_LOTTOS("저장된 로또가 없습니다. 우선 저장하십시오,");
+    NOT_FOUND_LOTTOS("저장된 로또가 없습니다. 우선 저장하십시오,"),
+    INVALID_AMOUNT("금액이 유효하지 않습니다.");
 
     private static final String PREFIX = "[ERROR] ";
     private String message;

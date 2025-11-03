@@ -2,13 +2,14 @@ package lotto.repository;
 
 import lotto.entity.Lottos;
 import lotto.error.ErrorMessage;
+import lotto.vo.Amount;
 
 public class CustomLottoRepository implements LottoRepository {
     private Lottos lottos;
-    private int amount;
+    private Amount amount;
 
     @Override
-    public void saveAmount(int amount) {
+    public void saveAmount(Amount amount) {
         this.amount = amount;
     }
 
@@ -26,7 +27,7 @@ public class CustomLottoRepository implements LottoRepository {
     }
 
     @Override
-    public int getAmount() {
+    public Amount getAmount() {
         return amount;
     }
 

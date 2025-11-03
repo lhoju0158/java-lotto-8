@@ -3,39 +3,44 @@ package lotto.service;
 import java.util.Map;
 import lotto.dto.response.PurchaseResult;
 import lotto.dto.response.StatisticsResults;
-import lotto.repository.CustomLottoRepository;
 import lotto.repository.LottoRepository;
 import lotto.service.internal.LottoPurchaser;
-import lotto.service.internal.StatisticsGenerator;
 import lotto.service.internal.Translator;
 import lotto.vo.Amount;
 import lotto.entity.Lottos;
 import lotto.vo.Rank;
+import lotto.vo.Statistics;
 import lotto.vo.WinningLotto;
 
 public class LottoService {
     private final LottoPurchaser lottoPurchaser;
     private final LottoRepository lottoRepository;
 
-    private LottoService(LottoPurchaser lottoPurchaser) {
+    private LottoService(LottoPurchaser lottoPurchaser, LottoRepository lottoRepository) {
         this.lottoPurchaser = lottoPurchaser;
-        lottoRepository = new CustomLottoRepository();
+        this.lottoRepository = lottoRepository;
     }
 
-    public static LottoService of(LottoPurchaser lottoPurchaser) {
-        return new LottoService(lottoPurchaser);
+    public static LottoService of(LottoPurchaser lottoPurchaser, LottoRepository lottoRepository) {
+        return new LottoService(lottoPurchaser, lottoRepository);
     }
 
     public PurchaseResult purchase(Amount amount) {
         Lottos lottos = lottoPurchaser.purchase(amount);
-        lottoRepository.saveLottos(lottos);
-        lottoRepository.saveAmount(amount.getCount() * 1000);
+        saveData(lottos, amount);
         return Translator.translateToPurchasedLottos(amount, lottos);
     }
 
-    public StatisticsResults calculate(WinningLotto winningLotto) {
+    public StatisticsResults produceStatistics(WinningLotto winningLotto) {
         Map<Rank, Integer> statisticsResult = lottoRepository.findLottos().calculateStatistics(winningLotto);
-        float earningRate = StatisticsGenerator.calculateEarningRate(statisticsResult, lottoRepository.getAmount());
+        Statistics statistics = new Statistics(statisticsResult);
+        Amount amount = lottoRepository.getAmount();
+        float earningRate = statistics.calculateEarningRate(amount);
         return Translator.translateToStatisticsResult(statisticsResult, earningRate);
+    }
+
+    private void saveData(Lottos lottos, Amount amount) {
+        lottoRepository.saveLottos(lottos);
+        lottoRepository.saveAmount(amount);
     }
 }

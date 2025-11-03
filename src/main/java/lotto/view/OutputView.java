@@ -4,7 +4,7 @@ import java.text.NumberFormat;
 import java.util.stream.Collectors;
 import lotto.dto.response.PurchaseResult;
 import lotto.dto.response.PurchasedLotto;
-import lotto.dto.response.StatisticResult;
+import lotto.dto.response.StatisticsResult;
 import lotto.dto.response.StatisticsResults;
 
 public final class OutputView {
@@ -43,14 +43,14 @@ public final class OutputView {
     public static void printStatisticsResult(StatisticsResults results) {
         System.out.print(WINNING_STATISTIC);
 
-        for (StatisticResult result : results.statisticResults()) {
+        for (StatisticsResult result : results.statisticsResults()) {
             printSingleResult(result);
         }
 
         System.out.printf(EARNING_RATE_FORM, results.earningRate());
     }
 
-    private static void printSingleResult(StatisticResult result) {
+    private static void printSingleResult(StatisticsResult result) {
         int match = result.matchCount();
         boolean bonus = result.bonusMatch();
         int price = result.prizeMoney();

@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import lotto.dto.response.PurchaseResult;
 import lotto.dto.response.PurchasedLotto;
-import lotto.dto.response.StatisticResult;
+import lotto.dto.response.StatisticsResult;
 import lotto.dto.response.StatisticsResults;
 import lotto.vo.Amount;
 import lotto.entity.Lottos;
@@ -26,10 +26,10 @@ public final class Translator {
     }
 
     public static StatisticsResults translateToStatisticsResult(Map<Rank, Integer> results, float earningRate) {
-        List<StatisticResult> singleResults = Stream.of(Rank.values())
+        List<StatisticsResult> singleResults = Stream.of(Rank.values())
                 .filter(rank -> rank != Rank.NOTHING)
                 .sorted(Comparator.comparingInt(Rank::getPrize))
-                .map(rank -> new StatisticResult(
+                .map(rank -> new StatisticsResult(
                         rank.getMatchCount(),
                         rank.isBonusMatch(),
                         rank.getPrize(),

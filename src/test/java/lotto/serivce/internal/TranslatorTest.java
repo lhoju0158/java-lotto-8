@@ -1,21 +1,18 @@
 package lotto.serivce.internal;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import lotto.dto.response.PurchaseResult;
 import lotto.dto.response.PurchasedLotto;
-import lotto.dto.response.StatisticResult;
+import lotto.dto.response.StatisticsResult;
 import lotto.entity.Lotto;
 import lotto.vo.Amount;
-import lotto.error.ErrorMessage;
 import lotto.service.internal.Translator;
 import lotto.entity.Lottos;
 import lotto.vo.Rank;
-import lotto.vo.WinningLotto;
 import org.junit.jupiter.api.Test;
 
 public class TranslatorTest {
@@ -49,15 +46,15 @@ public class TranslatorTest {
         float earningRate = 60.0f;
 
         // when
-        List<StatisticResult> statisticResults = Translator.translateToStatisticsResult(results, earningRate)
-                .statisticResults();
+        List<StatisticsResult> statisticsResults = Translator.translateToStatisticsResult(results, earningRate)
+                .statisticsResults();
         float earningRateResult = Translator.translateToStatisticsResult(results, earningRate).earningRate();
 
         // then
-        assertThat(statisticResults.getFirst().lottoCount()).isEqualTo(1);
-        assertThat(statisticResults.getFirst().bonusMatch()).isEqualTo(rank.isBonusMatch());
-        assertThat(statisticResults.getFirst().prizeMoney()).isEqualTo(rank.getPrize());
-        assertThat(statisticResults.getFirst().matchCount()).isEqualTo(rank.getMatchCount());
+        assertThat(statisticsResults.getFirst().lottoCount()).isEqualTo(1);
+        assertThat(statisticsResults.getFirst().bonusMatch()).isEqualTo(rank.isBonusMatch());
+        assertThat(statisticsResults.getFirst().prizeMoney()).isEqualTo(rank.getPrize());
+        assertThat(statisticsResults.getFirst().matchCount()).isEqualTo(rank.getMatchCount());
         assertThat(earningRateResult).isEqualTo(earningRate);
     }
 }
