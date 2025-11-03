@@ -1,7 +1,6 @@
 package lotto.service;
 
 import java.util.Map;
-import lotto.dto.request.Amount;
 import lotto.dto.response.PurchaseResult;
 import lotto.dto.request.WinningAndBonus;
 import lotto.dto.response.StatisticsResults;
@@ -10,7 +9,7 @@ import lotto.repository.LottoRepository;
 import lotto.service.internal.LottoPurchaser;
 import lotto.service.internal.StatisticsGenerator;
 import lotto.service.internal.Translator;
-import lotto.vo.LottoCount;
+import lotto.vo.Amount;
 import lotto.entity.Lottos;
 import lotto.vo.Rank;
 import lotto.vo.WinningLotto;
@@ -29,11 +28,10 @@ public class LottoService {
     }
 
     public PurchaseResult purchase(Amount amount) {
-        LottoCount lottoCount = Translator.translateToLottoCount(amount);
-        Lottos lottos = lottoPurchaser.purchase(lottoCount);
+        Lottos lottos = lottoPurchaser.purchase(amount);
         lottoRepository.saveLottos(lottos);
-        lottoRepository.saveAmount(Integer.parseInt(amount.amount()));
-        return Translator.translateToPurchasedLottos(lottoCount, lottos);
+        lottoRepository.saveAmount(amount.getCount() * 1000);
+        return Translator.translateToPurchasedLottos(amount, lottos);
     }
 
     public StatisticsResults calculate(WinningAndBonus winningAndBonus) {

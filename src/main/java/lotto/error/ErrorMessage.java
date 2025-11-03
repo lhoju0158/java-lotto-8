@@ -15,7 +15,6 @@ public enum ErrorMessage {
     NOT_FOUND_LOTTOS("저장된 로또가 없습니다. 우선 저장하십시오,");
 
     private static final String PREFIX = "[ERROR] ";
-    private static final String SUFFIX = "\n 다시 입력해주세요.";
     private String message;
 
     ErrorMessage(String message) {
@@ -23,10 +22,10 @@ public enum ErrorMessage {
     }
 
     public String getMessage() {
-        return PREFIX + message + SUFFIX;
+        return PREFIX + message;
     }
 
     public String getMessage(String s) {
-        return PREFIX + String.format(message, s) + SUFFIX;
+        return PREFIX + String.format(message, s);
     }
 }

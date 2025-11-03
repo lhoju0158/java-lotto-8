@@ -11,8 +11,7 @@ import lotto.dto.response.PurchasedLotto;
 import lotto.dto.response.StatisticResult;
 import lotto.dto.response.StatisticsResults;
 import lotto.vo.BonusNumber;
-import lotto.vo.LottoCount;
-import lotto.dto.request.Amount;
+import lotto.vo.Amount;
 import lotto.error.ErrorMessage;
 import lotto.entity.Lottos;
 import lotto.vo.Rank;
@@ -26,21 +25,21 @@ public final class Translator {
     private Translator() {
     }
 
-    public static LottoCount translateToLottoCount(Amount amount) {
-        int number;
-        try {
-            number = Integer.parseInt(amount.amount());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT_NOT_INT.getMessage());
-        }
-        return new LottoCount(number);
-    }
+//    public static Amount translateToLottoCount(Amount1 amount1) {
+//        int number;
+//        try {
+//            number = Integer.parseInt(amount1.amount());
+//        } catch (NumberFormatException e) {
+//            throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT_NOT_INT.getMessage());
+//        }
+//        return new Amount(number);
+//    }
 
-    public static PurchaseResult translateToPurchasedLottos(LottoCount lottoCount, Lottos lottos) {
+    public static PurchaseResult translateToPurchasedLottos(Amount amount, Lottos lottos) {
         List<PurchasedLotto> purchasedLottos = lottos.getLottos().stream()
                 .map(lotto -> new PurchasedLotto(lotto.getNumbers()))
                 .toList();
-        return new PurchaseResult(lottoCount.getCount(), purchasedLottos);
+        return new PurchaseResult(amount.getCount(), purchasedLottos);
     }
 
     public static WinningLotto translateToWinningLotto(WinningAndBonus winningAndBonus) {

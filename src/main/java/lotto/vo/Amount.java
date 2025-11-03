@@ -2,38 +2,43 @@ package lotto.vo;
 
 import lotto.error.ErrorMessage;
 
-public class LottoCount {
+public class Amount {
     private static final int UNIT = 1000;
     private static final int MAX_COUNT = 2000000;
-    private int count;
+    private int amount;
 
-    public LottoCount(int amount) {
-        validate(amount);
-        this.count = divide(amount);
+    private Amount(int amount) {
+        this.amount = amount;
     }
 
-    private void validate(int amount) {
-        if (amount < UNIT) {
+    public static Amount of(String amount) {
+        return new Amount(validate(amount));
+    }
+
+    private static int validate(String amount) {
+        int number;
+        try {
+            number = Integer.parseInt(amount);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT_NOT_INT.getMessage());
+        }
+        if (number < UNIT) {
             throw new IllegalArgumentException(
                     ErrorMessage.INVALID_AMOUNT_NOT_ENOUGH.getMessage(Integer.toString(UNIT)));
         }
-        if (amount > MAX_COUNT * UNIT) {
+        if (number > MAX_COUNT * UNIT) {
             throw new IllegalArgumentException(
                     ErrorMessage.INVALID_AMOUNT_OVER_RANGE.getMessage(Integer.toString(MAX_COUNT)));
 
         }
-        if (amount % UNIT != 0) {
+        if (number % UNIT != 0) {
             throw new IllegalArgumentException(
                     ErrorMessage.INVALID_AMOUNT_UNIT.getMessage(Integer.toString(UNIT)));
         }
-
-    }
-
-    private int divide(int count) {
-        return count / UNIT;
+        return number;
     }
 
     public int getCount() {
-        return count;
+        return amount / UNIT;
     }
 }

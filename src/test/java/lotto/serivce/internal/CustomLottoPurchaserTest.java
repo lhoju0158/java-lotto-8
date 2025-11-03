@@ -3,7 +3,7 @@ package lotto.serivce.internal;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import lotto.service.internal.CustomLottoPurchaser;
-import lotto.vo.LottoCount;
+import lotto.vo.Amount;
 import lotto.entity.Lottos;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -22,10 +22,10 @@ public class CustomLottoPurchaserTest {
     @Test
     public void 생성_범위_확인() {
         // given
-        LottoCount lottoCount = new LottoCount(1000);
+        Amount amount = Amount.of("1000");
 
         // when
-        Lottos lottos = purchaser.purchase(lottoCount);
+        Lottos lottos = purchaser.purchase(amount);
 
         // then
         assertThat(lottos.getLottos().stream()
@@ -37,10 +37,10 @@ public class CustomLottoPurchaserTest {
     @Test
     public void 하나의_로또가_6개인지_확인() {
         // given
-        LottoCount lottoCount = new LottoCount(1000);
+        Amount amount = Amount.of("1000");
 
         // when
-        Lottos lottos = purchaser.purchase(lottoCount);
+        Lottos lottos = purchaser.purchase(amount);
 
         // then
         assertThat(lottos.getLottos().stream()
@@ -51,10 +51,10 @@ public class CustomLottoPurchaserTest {
     @Test
     public void 로또의_개수_확인() {
         // given
-        LottoCount lottoCount = new LottoCount(1000);
+        Amount amount = Amount.of("1000");
 
         // when
-        Lottos lottos = purchaser.purchase(lottoCount);
+        Lottos lottos = purchaser.purchase(amount);
 
         // then
         assertThat(lottos.getLottos().size()).isEqualTo(1);
