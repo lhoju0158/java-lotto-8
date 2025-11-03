@@ -22,7 +22,7 @@ public class TranslatorTest {
 
 
     @Test
-    public void LottoCount와_Lottos에서_PurchaseResult로_변환() {
+    public void 구매_결과_출력_dto로_변환() {
         // given
         Amount amount = Amount.of("1000");
         Lotto lotto = new Lotto(List.of(1, 2, 3, 4, 5, 6));
@@ -38,7 +38,7 @@ public class TranslatorTest {
 
 
     @Test
-    public void 결과_출력_dto로_변환() {
+    public void 통계_결과_출력_dto로_변환() {
         // given
         Map<Rank, Integer> results = new EnumMap<>(Rank.class);
         Rank rank = Rank.FIFTH;

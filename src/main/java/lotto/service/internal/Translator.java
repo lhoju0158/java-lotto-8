@@ -15,20 +15,8 @@ import lotto.vo.Rank;
 
 public final class Translator {
 
-    private static final String DIVIDER = ",";
-
     private Translator() {
     }
-
-//    public static Amount translateToLottoCount(Amount1 amount1) {
-//        int number;
-//        try {
-//            number = Integer.parseInt(amount1.amount());
-//        } catch (NumberFormatException e) {
-//            throw new IllegalArgumentException(ErrorMessage.INVALID_AMOUNT_NOT_INT.getMessage());
-//        }
-//        return new Amount(number);
-//    }
 
     public static PurchaseResult translateToPurchasedLottos(Amount amount, Lottos lottos) {
         List<PurchasedLotto> purchasedLottos = lottos.getLottos().stream()
@@ -36,21 +24,6 @@ public final class Translator {
                 .toList();
         return new PurchaseResult(amount.getCount(), purchasedLottos);
     }
-
-//    public static WinningLotto translateToWinningLotto(WinningAndBonus winningAndBonus) {
-//        List<String> numbersString = List.of(winningAndBonus.numbers().split(DIVIDER));
-//        List<Integer> numbers;
-//        BonusNumber bonusNumber;
-//        try {
-//            numbers = numbersString.stream()
-//                    .map(String::trim)
-//                    .map(Integer::parseInt)
-//                    .toList();
-//        } catch (NumberFormatException e) {
-//            throw new IllegalArgumentException(ErrorMessage.INVALID_USER_NUMBERS.getMessage(DIVIDER));
-//        }
-//        return WinningLotto.of(numbers, bonusNumber);
-//    }
 
     public static StatisticsResults translateToStatisticsResult(Map<Rank, Integer> results, float earningRate) {
         List<StatisticResult> singleResults = Stream.of(Rank.values())
