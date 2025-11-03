@@ -5,18 +5,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import lotto.dto.request.WinningAndBonus;
 import lotto.dto.response.PurchaseResult;
 import lotto.dto.response.PurchasedLotto;
 import lotto.dto.response.StatisticResult;
 import lotto.dto.response.StatisticsResults;
-import lotto.vo.BonusNumber;
 import lotto.vo.Amount;
-import lotto.error.ErrorMessage;
 import lotto.entity.Lottos;
 import lotto.vo.Rank;
-import lotto.vo.UserLotto;
-import lotto.vo.WinningLotto;
 
 public final class Translator {
 
@@ -42,26 +37,20 @@ public final class Translator {
         return new PurchaseResult(amount.getCount(), purchasedLottos);
     }
 
-    public static WinningLotto translateToWinningLotto(WinningAndBonus winningAndBonus) {
-        List<String> numbersString = List.of(winningAndBonus.numbers().split(DIVIDER));
-        UserLotto userLotto;
-        BonusNumber bonusNumber;
-        try {
-            userLotto = new UserLotto(
-                    numbersString.stream()
-                            .map(String::trim)
-                            .map(Integer::parseInt)
-                            .collect(Collectors.toList()));
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(ErrorMessage.INVALID_USER_NUMBERS.getMessage(DIVIDER));
-        }
-        try {
-            bonusNumber = new BonusNumber(Integer.parseInt(winningAndBonus.bonus()));
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(ErrorMessage.INVALID_BONUS_NUMBER.getMessage());
-        }
-        return new WinningLotto(userLotto, bonusNumber);
-    }
+//    public static WinningLotto translateToWinningLotto(WinningAndBonus winningAndBonus) {
+//        List<String> numbersString = List.of(winningAndBonus.numbers().split(DIVIDER));
+//        List<Integer> numbers;
+//        BonusNumber bonusNumber;
+//        try {
+//            numbers = numbersString.stream()
+//                    .map(String::trim)
+//                    .map(Integer::parseInt)
+//                    .toList();
+//        } catch (NumberFormatException e) {
+//            throw new IllegalArgumentException(ErrorMessage.INVALID_USER_NUMBERS.getMessage(DIVIDER));
+//        }
+//        return WinningLotto.of(numbers, bonusNumber);
+//    }
 
     public static StatisticsResults translateToStatisticsResult(Map<Rank, Integer> results, float earningRate) {
         List<StatisticResult> singleResults = Stream.of(Rank.values())

@@ -11,10 +11,10 @@ public class BonusNumberTest {
     @Test
     void 범위를_벗어나는_보너스_번호_입력() {
         // given
-        int input = 47;
+        String input = "47";
 
         // when, then
-        assertThatThrownBy(() -> new BonusNumber(input))
+        assertThatThrownBy(() -> BonusNumber.of(input))
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessageContaining(ErrorMessage.OUT_OF_LOTTO_RANGE.getMessage());
 

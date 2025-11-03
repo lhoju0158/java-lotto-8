@@ -1,8 +1,8 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
-import lotto.dto.request.WinningAndBonus;
 import lotto.vo.Amount;
+import lotto.vo.WinningLotto;
 
 public final class InputView {
     private static final String AMOUNT_PROMPT = "구입금액을 입력해 주세요.";
@@ -25,11 +25,18 @@ public final class InputView {
         }
     }
 
-    public static WinningAndBonus readWinningLotto() {
-        System.out.println(WINNING_PROMPT);
-        String userNumbers = Console.readLine();
-        System.out.println(BONUS_NUMBER_PROMPT);
-        String bonus = Console.readLine();
-        return new WinningAndBonus(userNumbers, bonus);
+    public static WinningLotto readWinningLotto() {
+        while (true) {
+            try {
+                System.out.println(WINNING_PROMPT);
+                String userNumbers = Console.readLine();
+                System.out.println(BONUS_NUMBER_PROMPT);
+                String bonus = Console.readLine();
+                return WinningLotto.of(userNumbers, bonus);
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+                System.out.println(RETRY_PROMPT);
+            }
+        }
     }
 }

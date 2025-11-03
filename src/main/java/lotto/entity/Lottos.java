@@ -30,7 +30,7 @@ public class Lottos {
     }
 
     private Rank getRank(Lotto lotto, WinningLotto winningLotto) {
-        List<Integer> winningLottoNumbers = winningLotto.getUserLotto().getNumbers();
+        List<Integer> winningLottoNumbers = winningLotto.getNumbers();
         int count = (int) lotto.getNumbers().stream()
                 .filter(winningLottoNumbers::contains)
                 .count();

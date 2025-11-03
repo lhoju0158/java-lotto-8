@@ -7,15 +7,25 @@ public class BonusNumber {
     private static final int LOTTO_MAX = 45;
     private final int number;
 
-    public BonusNumber(int number) {
-        validate(number);
+    private BonusNumber(int number) {
         this.number = number;
     }
 
-    private void validate(int number) {
-        if (number < LOTTO_MIN || number > LOTTO_MAX) {
+    public static BonusNumber of(String input) {
+        return new BonusNumber(validate(input));
+    }
+
+    private static int validate(String input) {
+        int result;
+        try {
+            result = Integer.parseInt(input);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(ErrorMessage.INVALID_BONUS_NUMBER.getMessage());
+        }
+        if (result < LOTTO_MIN || result > LOTTO_MAX) {
             throw new IllegalArgumentException(ErrorMessage.OUT_OF_LOTTO_RANGE.getMessage());
         }
+        return result;
     }
 
     public int getNumber() {

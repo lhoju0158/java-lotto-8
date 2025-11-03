@@ -4,9 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import java.util.List;
 import java.util.Map;
-import lotto.vo.BonusNumber;
 import lotto.vo.Rank;
-import lotto.vo.UserLotto;
 import lotto.vo.WinningLotto;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
@@ -16,9 +14,7 @@ public class LottosTest {
 
     @BeforeAll
     public static void setUp() {
-        UserLotto winningNumbers = new UserLotto(List.of(1, 2, 3, 4, 5, 6));
-        BonusNumber bonusNumber = new BonusNumber(7);
-        winningLotto = new WinningLotto(winningNumbers, bonusNumber);
+        winningLotto = WinningLotto.of("1,2,3,4,5,6", "7");
     }
 
     @Test

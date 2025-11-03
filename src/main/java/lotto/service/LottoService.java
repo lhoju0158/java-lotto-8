@@ -2,7 +2,6 @@ package lotto.service;
 
 import java.util.Map;
 import lotto.dto.response.PurchaseResult;
-import lotto.dto.request.WinningAndBonus;
 import lotto.dto.response.StatisticsResults;
 import lotto.repository.CustomLottoRepository;
 import lotto.repository.LottoRepository;
@@ -34,8 +33,7 @@ public class LottoService {
         return Translator.translateToPurchasedLottos(amount, lottos);
     }
 
-    public StatisticsResults calculate(WinningAndBonus winningAndBonus) {
-        WinningLotto winningLotto = Translator.translateToWinningLotto(winningAndBonus);
+    public StatisticsResults calculate(WinningLotto winningLotto) {
         Map<Rank, Integer> statisticsResult = lottoRepository.findLottos().calculateStatistics(winningLotto);
         float earningRate = StatisticsGenerator.calculateEarningRate(statisticsResult, lottoRepository.getAmount());
         return Translator.translateToStatisticsResult(statisticsResult, earningRate);

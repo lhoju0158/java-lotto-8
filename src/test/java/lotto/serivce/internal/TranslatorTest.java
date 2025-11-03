@@ -6,7 +6,6 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
-import lotto.dto.request.WinningAndBonus;
 import lotto.dto.response.PurchaseResult;
 import lotto.dto.response.PurchasedLotto;
 import lotto.dto.response.StatisticResult;
@@ -37,52 +36,6 @@ public class TranslatorTest {
         assertThat(purchaseResult.purchasedLottos()).contains(new PurchasedLotto(List.of(1, 2, 3, 4, 5, 6)));
     }
 
-    @Test
-    public void UserNumbers에서_UserLotto로_변환() {
-        // given
-        WinningAndBonus winningAndBonus = new WinningAndBonus("1,2,3,4,5,6", "7");
-
-        // when
-        WinningLotto winningLotto = Translator.translateToWinningLotto(winningAndBonus);
-
-        // then
-        assertThat(winningLotto.getUserLotto().getNumbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
-    }
-
-    @Test
-    public void 숫자와_쉼표를_제외한_당첨_번호_입력() {
-        // given
-        WinningAndBonus winningAndBonus = new WinningAndBonus("1.2.3.4.5.6", "7");
-        String divider = ",";
-
-        // when
-        assertThatThrownBy(() -> Translator.translateToWinningLotto(winningAndBonus))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining(ErrorMessage.INVALID_USER_NUMBERS.getMessage(divider));
-    }
-
-    @Test
-    public void 띄어쓰기를_포함한_당첨_번호_입력() {
-        // given
-        WinningAndBonus winningAndBonus = new WinningAndBonus("1, 2, 3, 4, 5, 6", "7");
-
-        // when
-        WinningLotto winningLotto = Translator.translateToWinningLotto(winningAndBonus);
-
-        // then
-        assertThat(winningLotto.getUserLotto().getNumbers()).isEqualTo(List.of(1, 2, 3, 4, 5, 6));
-    }
-
-    @Test
-    public void 문자열을_포함한_보너스_입력() {
-        // given
-        WinningAndBonus winningAndBonus = new WinningAndBonus("1,2,3,4,5,6", "일곱");
-
-        // when, then
-        assertThatThrownBy(() -> Translator.translateToWinningLotto(winningAndBonus))
-                .isInstanceOf(IllegalArgumentException.class)
-                .hasMessageContaining(ErrorMessage.INVALID_BONUS_NUMBER.getMessage());
-    }
 
     @Test
     public void 결과_출력_dto로_변환() {

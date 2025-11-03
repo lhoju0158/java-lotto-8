@@ -12,7 +12,7 @@ public class Lotto {
         this.numbers = List.copyOf(numbers);
     }
 
-    private void validate(List<Integer> numbers) {
+    private static void validate(List<Integer> numbers) {
         if (numbers.size() != 6) {
             throw new IllegalArgumentException(ErrorMessage.OVER_LOTTO_MAX.getMessage());
         }
@@ -23,7 +23,6 @@ public class Lotto {
 
     public List<Integer> getNumbers() {
         return numbers.stream()
-                .collect(Collectors.toUnmodifiableList());
+                .toList();
     }
-
 }
