@@ -12,17 +12,16 @@ public class Lotto {
         this.numbers = List.copyOf(numbers);
     }
 
-    private static void validate(List<Integer> numbers) {
-        if (numbers.size() != 6) {
+    public List<Integer> getNumbers() {
+        return numbers;
+    }
+
+    private void validate(List<Integer> numbers) {
+        if (numbers.size() != 6) { // 필드 변경 불가
             throw new IllegalArgumentException(ErrorMessage.OVER_LOTTO_MAX.getMessage());
         }
         if (numbers.size() != numbers.stream().distinct().count()) {
             throw new IllegalArgumentException(ErrorMessage.DUPLICATE_LOTTO_NUM.getMessage());
         }
-    }
-
-    public List<Integer> getNumbers() {
-        return numbers.stream()
-                .toList();
     }
 }

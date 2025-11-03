@@ -1,6 +1,7 @@
 package lotto.view;
 
 import camp.nextstep.edu.missionutils.Console;
+import java.util.function.Supplier;
 import lotto.vo.Amount;
 import lotto.vo.BonusNumber;
 import lotto.vo.WinningLotto;
@@ -16,35 +17,28 @@ public final class InputView {
     }
 
     public static Amount readAmount() {
-        while (true) {
-            try {
-                System.out.println(AMOUNT_PROMPT);
-                return Amount.of(Console.readLine());
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-                System.out.println(RETRY_PROMPT);
-            }
-        }
+        return retry(() -> {
+            System.out.println(AMOUNT_PROMPT);
+            return Amount.of(Console.readLine());
+        });
     }
 
     public static WinningLotto readWinningLotto() {
-        WinningNumber winningNumber;
-        BonusNumber bonusNumber;
+        WinningNumber winningNumber = retry(() -> {
+            System.out.println(WINNING_PROMPT);
+            return WinningNumber.of(Console.readLine());
+        });
+        return retry(() -> {
+            System.out.println(BONUS_NUMBER_PROMPT);
+            BonusNumber bonusNumber = BonusNumber.of(Console.readLine());
+            return new WinningLotto(winningNumber, bonusNumber);
+        });
+    }
+
+    private static <T> T retry(Supplier<T> inputFunction) {
         while (true) {
             try {
-                System.out.println(WINNING_PROMPT);
-                winningNumber = WinningNumber.of(Console.readLine());
-                break;
-            } catch (IllegalArgumentException e) {
-                System.out.println(e.getMessage());
-                System.out.println(RETRY_PROMPT);
-            }
-        }
-        while (true) {
-            try {
-                System.out.println(BONUS_NUMBER_PROMPT);
-                bonusNumber = BonusNumber.of(Console.readLine());
-                return new WinningLotto(winningNumber, bonusNumber);
+                return inputFunction.get();
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
                 System.out.println(RETRY_PROMPT);

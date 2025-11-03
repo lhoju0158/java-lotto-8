@@ -14,10 +14,6 @@ public class CustomLottoPurchaserTest {
     private static final int END = 45;
     private static final int SIZE = 6;
 
-    @BeforeAll
-    public static void setUp() {
-        purchaser = new CustomLottoPurchaser();
-    }
 
     @Test
     public void 생성_범위_확인() {

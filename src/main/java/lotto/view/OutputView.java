@@ -32,14 +32,6 @@ public final class OutputView {
         System.out.println();
     }
 
-    private static void printSinglePurchaseResult(PurchasedLotto lotto) {
-        String formattedNumbers = lotto.numbers().stream()
-                .sorted()
-                .map(String::valueOf)
-                .collect(Collectors.joining(DIVIDER));
-        System.out.print(PREFIX + formattedNumbers + SUFFIX);
-    }
-
     public static void printStatisticsResult(StatisticsResults results) {
         System.out.print(WINNING_STATISTIC);
 
@@ -49,6 +41,15 @@ public final class OutputView {
 
         System.out.printf(EARNING_RATE_FORM, results.earningRate());
     }
+
+    private static void printSinglePurchaseResult(PurchasedLotto lotto) {
+        String formattedNumbers = lotto.numbers().stream()
+                .sorted()
+                .map(String::valueOf)
+                .collect(Collectors.joining(DIVIDER));
+        System.out.print(PREFIX + formattedNumbers + SUFFIX);
+    }
+
 
     private static void printSingleResult(StatisticsResult result) {
         int match = result.matchCount();
